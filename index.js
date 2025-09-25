@@ -1,8 +1,13 @@
-import { v4 as uuidv4 } from 'uuid';
+const express = require("express");
+const app = express();
+const port = 3000;
+const logger = require('./logger')
+const bookRouters = require('./books'); 
 
-let books = [
-    { id: uuidv4(), title: 'Book One' },
-    { id: uuidv4(), title: 'Book Two' }
-];
+app.use(logger)
+app.use(express.json());
+app.use("/api/books",bookRouters);
 
-export { books }; 
+app.listen(port, () => {
+    console.log(`Server running at http://localhost:${port}`);
+  });
